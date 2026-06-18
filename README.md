@@ -2,6 +2,10 @@
 
 This project is from a Kaggle dataset exploring anti-money laundering (AML) detection on a synthetic transaction dataset using exploratory analysis, feature engineering, and gradient boosting.
 
+## Summary
+
+Using an XGBoost model we were able to predict about 70% of the laundering cases correctly while also minimizing the false positive cases. In a real-life scenario, I'd consider the resources available in further investigation/auditing in the accounts that the model labeled as money laundering. While catching 70% of the true positive money laundering transcations in the test set, we also mislabel about .1% of the non-laundering cases -- if we wanted to increase the sensitivety of the model to catch greater than 70%, the rate of false-positives will also increase.
+
 **Dataset:** [Synthetic Transaction Monitoring Dataset (AML) — Berkan Oztas, Kaggle](https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml?resource=download)
 
 Find the reference paper 'Enhancing Anti-Money Laundering: Development
@@ -57,6 +61,8 @@ The new relationship flag captures a known AML signal: first-time connections be
 ### 03 — Modeling
 
 XGBoost binary classifier (`is_laundering`) trained on the engineered feature set.
+
+Training/Testing ratio is 20:80. Since the laundering cases is about .1% of the data, I set the scale_pos_weight to 999 since for each laundering case there is about 999 non laundering cases.
 
 **Key parameters:**
 
