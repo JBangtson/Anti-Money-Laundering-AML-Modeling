@@ -1,8 +1,11 @@
 # AML Transaction Monitoring — XGBoost Classifier
 
-Kaggle exercise exploring anti-money laundering (AML) detection on a synthetic transaction dataset using exploratory analysis, feature engineering, and gradient boosting.
+This project is from a Kaggle dataset exploring anti-money laundering (AML) detection on a synthetic transaction dataset using exploratory analysis, feature engineering, and gradient boosting.
 
 **Dataset:** [Synthetic Transaction Monitoring Dataset (AML) — Berkan Oztas, Kaggle](https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml?resource=download)
+
+Find the reference paper 'Enhancing Anti-Money Laundering: Development
+of a Synthetic Transaction Monitoring Dataset' for more information. This paper is behind a paywall, but can be found for free.
 
 ---
 
@@ -35,6 +38,8 @@ Initial exploration using ydata-profiling for a broad statistical overview, foll
 - Distribution histograms across key transaction features
 - Laundering vs non-laundering counts broken down by hour of day, day of month, and month of year — no meaningful difference found, suggesting time-of-day is not a strong signal in this dataset
 - PCA visualisation revealing distinct clusters in the data, suggesting latent structure that could be worth exploring with clustering or embedding approaches in future work
+
+The ydata-profiling report can be found [here](assets/initial_exploration.html).
 
 ### 02 — Feature engineering
 
@@ -118,5 +123,45 @@ jupyter notebook notebooks/03_modeling.ipynb
 ---
 
 ## Data Dictionary
+
+### Raw features
+
+| Column | Type | Description |
+|---|---|---|
+| `Time` | string | Transaction time (HH:MM:SS) |
+| `Date` | string | Transaction date (YYYY-MM-DD) |
+| `Sender_account` | int | Sending account identifier |
+| `Receiver_account` | int | Receiving account identifier |
+| `Amount` | float | Transaction amount in the sender's currency |
+| `Payment_currency` | string | Currency used by the sender |
+| `Received_currency` | string | Currency received by the receiver |
+| `Sender_bank_location` | string | Country of the sender's bank |
+| `Receiver_bank_location` | string | Country of the receiver's bank |
+| `Payment_type` | string | Transaction method (e.g. Cash Deposit, ACH, Cheque, Cross-border) |
+| `Is_laundering` | int | Target label — 1 if the transaction is money laundering, 0 otherwise |
+| `Laundering_type` | string | Laundering sub-type label (e.g. Normal_Fan_Out, Normal_Fan_In) |
+
+### Engineered features
+
+| Column | Type | Description |
+|---|---|---|
+| `amount_change` | float | Decimal (cents) portion of `Amount` — `Amount % 1` |
+| `Amount_log` | float | `log1p(Amount)` — log-scale transformation to reduce skew |
+| `is_round` | int | 1 if `Amount` is an exact multiple of 1000, else 0 |
+| `amount_zscore` | float | Z-score of `Amount` relative to the sender account's mean and std, clipped to [−5, 5] |
+| `txn_count_acct` | float | `log1p` of the total number of transactions sent by the sender account across the dataset |
+| `is_new_relationship` | int | 1 if this sender/receiver pair appears only once in the dataset (first-time connection) |
+| `Hour_sin` | float | Sine encoding of transaction hour (period = 24) |
+| `Hour_cos` | float | Cosine encoding of transaction hour (period = 24) |
+| `Dow_sin` | float | Sine encoding of day of week (period = 7) |
+| `Dow_cos` | float | Cosine encoding of day of week (period = 7) |
+| `Month_sin` | float | Sine encoding of month (period = 12) |
+| `Month_cos` | float | Cosine encoding of month (period = 12) |
+| `daily_receiver_account_count` | int | Number of transactions received by the receiver account on the same date |
+| `hourly_receiver_account_count` | int | Number of transactions received by the receiver account within the same date-hour |
+| `daily_sender_txn_count` | int | Number of transactions sent by the sender account on the same date |
+| `hourly_sender_txn_count` | int | Number of transactions sent by the sender account within the same date-hour |
+| `daily_receiver_txn_count` | int | Number of transactions received by the receiver account on the same date |
+| `hourly_receiver_txn_count` | int | Number of transactions received by the receiver account within the same date-hour |
 
 ---
