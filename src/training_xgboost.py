@@ -14,8 +14,8 @@ from sklearn.utils import resample
 from xgboost import XGBClassifier, plot_importance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_PATH = os.path.join(HERE, "data", "SAML-D-feature-engineered.csv")
-OUTPUT_DIR = os.path.join(HERE, "output")
+DATA_PATH = os.path.join(HERE, "..", "data", "SAML-D-feature-engineered.csv")
+OUTPUT_DIR = os.path.join(HERE, "..", "outputs")
 MODEL_PATH = os.path.join(OUTPUT_DIR, "xgb_model.joblib")
 TEST_SET_PATH = os.path.join(OUTPUT_DIR, "xgb_test_set.parquet")
 
@@ -52,7 +52,8 @@ FEATURE_COLS = NUMERIC_COLS + CATEGORICAL_COLS
 
 
 def engineer_features(df):
-    return df[FEATURE_COLS + [TARGET_COL]]
+    extra = [c for c in ["Laundering_type"] if c in df.columns]
+    return df[FEATURE_COLS + [TARGET_COL] + extra]
 
 
 def read_chunks():
