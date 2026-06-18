@@ -35,6 +35,17 @@ Reference paper: *"Enhancing Anti-Money Laundering: Development of a Synthetic T
 ### Feature importance (top 20, by gain)
 ![Feature importance](outputs/xgb_feature_importance_gain.png)
 
+**Why XGBoost?:** When selecting a model, I used scikit-learn's algorithm cheat sheet as a starting point and began with an SGDClassifier — a linear model. During EDA, ydata-profiling showed no strong linear correlations between Is_laundering and the other features, which was an early hint that a linear model might struggle. That hint was confirmed when SGD's ROC curve came back with an AUC of just 0.554 — barely better than random guessing — combined with the non-linear structure suggested by the PCA clusters, pointing clearly toward the data having relationships a linear model couldn't capture. I moved to a tree-based approach, settling on XGBoost specifically because it handles tabular data well, has built-in support for class imbalance via scale_pos_weight (important given laundering is ~0.1% of this dataset), and provides interpretable feature importance — useful in an AML context where flagged transactions may need to be explained, not just predicted.
+
+### scikit-learn cheatsheet
+![Feature importance](assets/skikit-learn-algor-cheatsheet.png)
+
+### Initial SDG Classifier ROC Curve 
+![Feature importance](outputs/sgd_roc_curve.png)
+
+* Upon seeing this ROC curve for the SDG model, I decided to try using an XGBoost model instead.
+
+
 ---
 
 ## Recall by laundering type
