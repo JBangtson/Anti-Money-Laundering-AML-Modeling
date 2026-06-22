@@ -6,6 +6,10 @@ This project is from a Kaggle dataset exploring anti-money laundering (AML) dete
 
 Reference paper: *"Enhancing Anti-Money Laundering: Development of a Synthetic Transaction Monitoring Dataset."* Behind a paywall, but available for free elsewhere.
 
+**Future Plans**: In the next part I'll create a model to predict the `laundering_type` of each transaction. I want to use an XGBoost model again, but I also want to try using a model built for sequential data, such as RNNs, LSTMs, GRUs -- this will be new to me and an opportunity to learn. 
+
+I'd like to add the data created in the PCA to add to the feature engineering of this repo's XGBoost model.
+
 ---
 
 ## Results
