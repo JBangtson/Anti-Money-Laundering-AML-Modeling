@@ -23,7 +23,7 @@ I'd like to add the data created in the PCA to add to the feature engineering of
 - **Threshold:** 0.9999
 - **scale_pos_weight:** 999 (calculated from the actual training class ratio — laundering is ~0.1% of transactions, so non-laundering / laundering ≈ 999)
 
-**Why this operating point:** in AML, a missed laundering case (false negative) is typically far more costly than a false alarm (false positive) — a false alarm costs an investigator's time, a missed case can mean real laundered funds going undetected. This model is tuned to favor recall over precision: it catches ~75% of true laundering cases, at the cost of roughly 1 in 4 flagged transactions being a false alarm. The right balance ultimately depends on available investigation capacity and should be set in consultation with compliance/investigation teams, not purely on model metrics.
+**Why this operating point:** in AML, a missed laundering case (false negative) is typically far more costly than a false alarm (false positive) — a false alarm costs an investigator's time, a missed case can mean real laundered funds going undetected. This model is tuned to favor recall over precision: it catches ~40% of true laundering cases, at the cost of roughly 6 in 10 flagged transactions being a false alarm. The right balance ultimately depends on available investigation capacity and should be set in consultation with compliance/investigation teams, not purely on model metrics.
 
 **Note on validation:** this uses a random train/test split. Money laundering schemes evolve over time, so a production system would likely benefit from a time-based split (train on older data, test on more recent) to better simulate real deployment conditions and avoid optimistic bias from temporal leakage.
 
